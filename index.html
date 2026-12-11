@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Gestão 2026</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#FFFFFF} /* use aqui a cor do papel de parede do Power BI */
+#c{position:absolute;top:0;left:0;transform-origin:0 0}
+iframe{border:0;width:100%;height:100%;display:block}
+</style></head><body>
+<div id="c"><iframe title="Gestão_2026" allowfullscreen src="https://app.powerbi.com/view?r=eyJrIjoiNDc3YjY3NWQtYTAwNC00MWU0LWFhMzQtNWZiYTEwMjcxMGJhIiwidCI6ImM5M2I5NjU4LWI0NTYtNGMyNS1iNjQ2LWNmZThjYWYyNTEzMiJ9&navContentPaneEnabled=false"></iframe></div>
+<script>
+// === Tamanho fixo: coloque a MESMA largura e altura da página no Power BI ===
+const W = 360, H = 676; // página 360x640 + ~36px da barra inferior do Power BI
+const c = document.getElementById('c');
+c.style.width = W + 'px'; c.style.height = H + 'px';
+function ajustar(){
+  const vw = innerWidth, vh = innerHeight;
+  const s = Math.min(vw / W, vh / H);            // escala única: mantém a proporção
+  c.style.transform = 'scale(' + s + ')';
+  c.style.left = (vw - W * s) / 2 + 'px';        // centraliza
+  c.style.top  = (vh - H * s) / 2 + 'px';
+}
+// Só recalcula se a LARGURA mudar (girar o celular). Abrir o teclado muda só a altura e não deve redimensionar.
+let lw = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; ajustar(); } });
+addEventListener('scroll', () => scrollTo(0, 0)); // impede o navegador de deslocar a página ao abrir o teclado
+ajustar();
+</script>
+</body></html>
